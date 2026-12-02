@@ -1,0 +1,61 @@
+{
+  "bone": "drydock-04-正式签发作废草案闸",
+  "generated_at": "2026-12-02 08:38:41",
+  "frames": [
+    {
+      "frame": "F0",
+      "title": "夹具复现：正式签发前，旧正式在正式轨、替代草案在影轨且可点",
+      "at": "2026-12-02 08:38:41",
+      "formal_text": "  • 正式证号=SWC-2025-901-FM | 状态=正式 | 闸键=drydock-04-GATE-S0004-C000002 | 船名=恒岳粮运",
+      "shadow_text": "  • 影证号=SWC-2026-044-DR | 状态=草案 | 可操作=True | 拒因=",
+      "actions": []
+    },
+    {
+      "frame": "F1",
+      "title": "正式签发后 · 正式轨独占集合（恒岳卡片数据来源）",
+      "at": "2026-12-02 08:38:41",
+      "formal_text": "  • 正式证号=SWC-2026-044-FM | 船名=恒岳粮运 | 状态=正式 | 闸键=drydock-04-GATE-S0004-C000004 | 指纹=123697f16427d90d | 签发人=dispatcher",
+      "shadow_text": "  • 影证号=SWC-2026-044-DR | 状态=作废 | 当前正式=SWC-2026-044-FM | 可操作=False | 拒因=草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-2026-044-FM（闸键 drydock-04-GATE-S0004-C000004），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）\n  • 影证号=SWC-2025-901-FM | 状态=作废 | 当前正式=SWC-2026-044-FM | 可操作=False | 拒因=草案游标已当场拆分：被新正式证 SWC-2026-044-FM 替代（drydock-04 闸）；当前独占正式证 SWC-2026-044-FM（闸键 drydock-04-GATE-S0004-C000004），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "actions": [
+        {
+          "text": "POST /api/certificates/draft/3/issue SWC-2026-044-FM -> 200 gate=drydock-04-GATE-S0004-C000004",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "frame": "F2",
+      "title": "闸口拒回刷：对已拆分草案的重复签发/归档均被拒（可读拒因）",
+      "at": "2026-12-02 08:38:41",
+      "formal_text": "  • 正式证号=SWC-2026-044-FM | 闸键=drydock-04-GATE-S0004-C000004",
+      "shadow_text": "  • 影证号=SWC-2026-044-DR | 状态=作废 | 可操作=False | 拒因=草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-2026-044-FM（闸键 drydock-04-GATE-S0004-C000004），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）\n  • 影证号=SWC-2025-901-FM | 状态=作废 | 可操作=False | 拒因=草案游标已当场拆分：被新正式证 SWC-2026-044-FM 替代（drydock-04 闸）；当前独占正式证 SWC-2026-044-FM（闸键 drydock-04-GATE-S0004-C000004），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "actions": [
+        {
+          "text": "重放 issue D -> 409 GATE_CURSOR_SPLIT：草案 SWC-2026-044-DR 已处于「作废」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（已转正为正式证（drydock-04 闸））；请改读正式独占列表",
+          "ok": true
+        },
+        {
+          "text": "重放 archive D -> 409 GATE_CURSOR_SPLIT：草案 SWC-2026-044-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "frame": "F3",
+      "title": "观察只读账号 observer 的写请求被 403 拦截",
+      "at": "2026-12-02 08:38:41",
+      "formal_text": "  • 正式证号=SWC-2026-044-FM | 闸键=drydock-04-GATE-S0004-C000004",
+      "shadow_text": "  • 影证号=SWC-2026-044-DR | 状态=作废 | 可操作=False\n  • 影证号=SWC-2025-901-FM | 状态=作废 | 可操作=False",
+      "actions": [
+        {
+          "text": "observer 登录 status=200；issue -> 403 只读账号不可改写库",
+          "ok": true
+        },
+        {
+          "text": "observer archive -> 403 只读账号不可改写库",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

@@ -119,6 +119,25 @@ CREATE TABLE IF NOT EXISTS audit_log (
     detail TEXT,
     created_at TEXT NOT NULL
 );
+
+-- drydock-04 正式签发作废草案闸：正式签发闸键进坞检快照表（append-only）。
+-- 每船当前权威正式证 = 该表最新一条快照指向的 formal_cert_id；
+-- 草案影走 seaworth_certificates 的 草案/作废/已归档 投影，不与本轨共用读口。
+CREATE TABLE IF NOT EXISTS cert_gate_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    gate_key TEXT NOT NULL UNIQUE,
+    ship_id INTEGER NOT NULL REFERENCES ships(id),
+    formal_cert_id INTEGER NOT NULL REFERENCES seaworth_certificates(id),
+    formal_cert_no TEXT NOT NULL,
+    source_draft_id INTEGER REFERENCES seaworth_certificates(id),
+    track TEXT NOT NULL DEFAULT 'formal-exclusive',
+    fingerprint TEXT NOT NULL DEFAULT '',
+    snapshot_json TEXT NOT NULL DEFAULT '{}',
+    actor TEXT NOT NULL DEFAULT 'system',
+    rev INTEGER NOT NULL DEFAULT 1,
+    sealed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_cert_gate_ship ON cert_gate_snapshots(ship_id, id DESC);
 """
 
 
@@ -133,9 +152,10 @@ def row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
 @contextmanager
 def connect() -> Iterator[sqlite3.Connection]:
     ensure_data_dir()
-    conn = sqlite3.connect(str(DB_PATH))
+    conn = sqlite3.connect(str(DB_PATH), timeout=8.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA busy_timeout = 8000")
     try:
         yield conn
         conn.commit()

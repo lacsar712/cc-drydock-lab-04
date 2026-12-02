@@ -4,19 +4,37 @@ from __future__ import annotations
 import json
 from typing import Any, Callable
 
+from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from auth import audit_actor, require_write
+from services.cert_reconcile import shadow_reconcile
 from services.defect_triage import confirm_defect, grade_defect, list_defects
 from services.detention_box import list_vault_items, place_in_vault, release_vault_item
 from services.dock_intake import advance_application, create_application, list_applications
 from services.exit_survey import complete_survey, create_survey, list_surveys
 from services.hull_thickness import list_readings, record_reading, thickness_alert_board
 from services.repair_ticket import close_work_order, list_work_orders, open_work_order
-from services.seaworth_cert import create_draft, issue_formal_from_draft, list_certificates
-from services.ship_registry import create_ship, get_ship, list_ships, ship_summary, update_ship_status
+from services.seaworth_cert import (
+    BONE,
+    CertGateConflict,
+    CertGateError,
+    archive_draft,
+    create_draft,
+    issue_formal_from_draft,
+    list_draft_shadows,
+    list_formal_certificates,
+)
+from services.ship_registry import (
+    create_ship,
+    get_ship,
+    list_ships,
+    ship_cert_readiness,
+    ship_summary,
+    update_ship_status,
+)
 
 
 async def _parse_json(request: Request) -> dict[str, Any]:
@@ -44,6 +62,11 @@ async def ships_detail(request: Request) -> JSONResponse:
     if not row:
         return JSONResponse({"error": "未找到"}, status_code=404)
     return JSONResponse(row)
+
+
+async def ships_cert_readiness(request: Request) -> JSONResponse:
+    ship_id = int(request.path_params["ship_id"])
+    return JSONResponse(ship_cert_readiness(ship_id))
 
 
 async def ships_create(request: Request) -> JSONResponse:
@@ -160,9 +183,49 @@ async def workorders_close(request: Request) -> JSONResponse:
 
 
 async def certs_list(request: Request) -> JSONResponse:
+    """04 后旧列表口改读正式证独占集合（与 /api/certificates/formal 同轨）。"""
     ship_id = request.query_params.get("ship_id")
     sid = int(ship_id) if ship_id else None
-    return JSONResponse({"items": list_certificates(sid)})
+    return JSONResponse(
+        {
+            "items": list_formal_certificates(sid),
+            "port": "formal-exclusive",
+            "bone": BONE,
+        }
+    )
+
+
+async def certs_formal_list(request: Request) -> JSONResponse:
+    """正式轨独占读口：只挂当前闸键快照指向的正式证集合。"""
+    ship_id = request.query_params.get("ship_id")
+    sid = int(ship_id) if ship_id else None
+    return JSONResponse(
+        {
+            "items": list_formal_certificates(sid),
+            "port": "formal-exclusive",
+            "bone": BONE,
+        }
+    )
+
+
+async def certs_draft_archive_list(request: Request) -> JSONResponse:
+    """草案影轨独立读口：归档只读投影，绝不与正式口共用合并口。"""
+    ship_id = request.query_params.get("ship_id")
+    sid = int(ship_id) if ship_id else None
+    return JSONResponse(
+        {
+            "items": list_draft_shadows(sid),
+            "port": "draft-archive-readonly",
+            "bone": BONE,
+        }
+    )
+
+
+async def certs_reconcile(request: Request) -> JSONResponse:
+    """同事务联查影子对账 -04。"""
+    ship_id = request.query_params.get("ship_id")
+    sid = int(ship_id) if ship_id else None
+    return JSONResponse(shadow_reconcile(sid))
 
 
 async def certs_draft(request: Request) -> JSONResponse:
@@ -170,8 +233,21 @@ async def certs_draft(request: Request) -> JSONResponse:
     if denied:
         return denied
     payload = await _parse_json(request)
-    row = create_draft(payload, audit_actor(request))
+    actor = audit_actor(request)
+    row = await run_in_threadpool(create_draft, payload, actor)
     return JSONResponse({"ok": True, "item": row}, status_code=201)
+
+
+def _gate_error_response(exc: Exception) -> JSONResponse:
+    if isinstance(exc, CertGateConflict):
+        return JSONResponse(
+            {"ok": False, "error": str(exc), "code": exc.code}, status_code=409
+        )
+    if isinstance(exc, CertGateError):
+        return JSONResponse(
+            {"ok": False, "error": str(exc), "code": exc.code}, status_code=400
+        )
+    return JSONResponse({"error": str(exc)}, status_code=400)
 
 
 async def certs_issue(request: Request) -> JSONResponse:
@@ -180,10 +256,29 @@ async def certs_issue(request: Request) -> JSONResponse:
         return denied
     draft_id = int(request.path_params["draft_id"])
     payload = await _parse_json(request)
+    actor = audit_actor(request)
     try:
-        row = issue_formal_from_draft(draft_id, payload.get("cert_no", ""), audit_actor(request))
-    except ValueError as exc:
-        return JSONResponse({"error": str(exc)}, status_code=400)
+        row = await run_in_threadpool(
+            issue_formal_from_draft, draft_id, payload.get("cert_no", ""), actor
+        )
+    except (CertGateError, ValueError) as exc:
+        return _gate_error_response(exc)
+    return JSONResponse({"ok": True, "item": row})
+
+
+async def certs_archive(request: Request) -> JSONResponse:
+    denied = await _write_guard(request)
+    if denied:
+        return denied
+    draft_id = int(request.path_params["draft_id"])
+    payload = await _parse_json(request)
+    actor = audit_actor(request)
+    try:
+        row = await run_in_threadpool(
+            archive_draft, draft_id, actor, payload.get("reason", "")
+        )
+    except (CertGateError, ValueError) as exc:
+        return _gate_error_response(exc)
     return JSONResponse({"ok": True, "item": row})
 
 
@@ -252,6 +347,7 @@ api_routes = [
     Route("/api/ships", ships_list, methods=["GET"]),
     Route("/api/ships", ships_create, methods=["POST"]),
     Route("/api/ships/{ship_id:int}", ships_detail, methods=["GET"]),
+    Route("/api/ships/{ship_id:int}/cert-readiness", ships_cert_readiness, methods=["GET"]),
     Route("/api/ships/{ship_id:int}/status", ships_status, methods=["POST"]),
     Route("/api/dock-applications", dock_list, methods=["GET"]),
     Route("/api/dock-applications", dock_create, methods=["POST"]),
@@ -265,8 +361,12 @@ api_routes = [
     Route("/api/work-orders", workorders_create, methods=["POST"]),
     Route("/api/work-orders/{wo_id:int}/close", workorders_close, methods=["POST"]),
     Route("/api/certificates", certs_list, methods=["GET"]),
+    Route("/api/certificates/formal", certs_formal_list, methods=["GET"]),
+    Route("/api/certificates/draft-archive", certs_draft_archive_list, methods=["GET"]),
+    Route("/api/certificates/reconcile", certs_reconcile, methods=["GET"]),
     Route("/api/certificates/draft", certs_draft, methods=["POST"]),
     Route("/api/certificates/draft/{draft_id:int}/issue", certs_issue, methods=["POST"]),
+    Route("/api/certificates/draft/{draft_id:int}/archive", certs_archive, methods=["POST"]),
     Route("/api/vault", vault_list, methods=["GET"]),
     Route("/api/vault", vault_place, methods=["POST"]),
     Route("/api/vault/{vault_id:int}/release", vault_release, methods=["POST"]),

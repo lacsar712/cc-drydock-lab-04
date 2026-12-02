@@ -1,0 +1,3410 @@
+{
+  "bone": "drydock-04-正式签发作废草案闸",
+  "script": "scripts/race_dd_cert_void_04.py",
+  "run_id": "round2-083919",
+  "started_at": "2026-12-02 08:39:19",
+  "finished_at": "2026-12-02 08:39:23",
+  "elapsed_s": 3.6,
+  "base_url": "http://127.0.0.1:12925",
+  "p6_target_gt": 110,
+  "p6_pairs": 120,
+  "requests": 240,
+  "concurrency_model": "Barrier(2*120) 同刻释放；每对 issue vs archive 打同一草案游标",
+  "totals": {
+    "issue_wins": 67,
+    "archive_wins": 53,
+    "double_success": 0,
+    "double_failure": 0,
+    "unreadable_refusal": 0,
+    "invariant_violations": 0
+  },
+  "latency_ms": {
+    "min_ms": 288.87,
+    "p50_ms": 1123.27,
+    "p95_ms": 1399.29,
+    "max_ms": 1507.72
+  },
+  "reconcile_summary": {
+    "ships": 244,
+    "formal_ready": 129,
+    "draft_only": 113,
+    "misclassified": 0
+  },
+  "p6_pass": true,
+  "pairs": [
+    {
+      "pair": 1,
+      "ship_id": 125,
+      "draft_id": 185,
+      "draft_no": "SWC-DD04R-und2083919-001-DR",
+      "formal_no": "SWC-DD04R-und2083919-001-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-001-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1144.55
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1075.06
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 2,
+      "ship_id": 126,
+      "draft_id": 186,
+      "draft_no": "SWC-DD04R-und2083919-002-DR",
+      "formal_no": "SWC-DD04R-und2083919-002-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 288.87
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-002-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 581.7
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-002-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-002-FM（闸键 drydock-04-GATE-S0126-C000305），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 3,
+      "ship_id": 127,
+      "draft_id": 187,
+      "draft_no": "SWC-DD04R-und2083919-003-DR",
+      "formal_no": "SWC-DD04R-und2083919-003-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-003-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1165.64
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1178.88
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 4,
+      "ship_id": 128,
+      "draft_id": 188,
+      "draft_no": "SWC-DD04R-und2083919-004-DR",
+      "formal_no": "SWC-DD04R-und2083919-004-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 414.09
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-004-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1203.72
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-004-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-004-FM（闸键 drydock-04-GATE-S0128-C000308），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 5,
+      "ship_id": 129,
+      "draft_id": 189,
+      "draft_no": "SWC-DD04R-und2083919-005-DR",
+      "formal_no": "SWC-DD04R-und2083919-005-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-005-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1188.4
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 436.05
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 6,
+      "ship_id": 130,
+      "draft_id": 190,
+      "draft_no": "SWC-DD04R-und2083919-006-DR",
+      "formal_no": "SWC-DD04R-und2083919-006-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 414.48
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-006-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1118.18
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-006-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-006-FM（闸键 drydock-04-GATE-S0130-C000309），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 7,
+      "ship_id": 131,
+      "draft_id": 191,
+      "draft_no": "SWC-DD04R-und2083919-007-DR",
+      "formal_no": "SWC-DD04R-und2083919-007-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-007-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 433.79
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 411.35
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 8,
+      "ship_id": 132,
+      "draft_id": 192,
+      "draft_no": "SWC-DD04R-und2083919-008-DR",
+      "formal_no": "SWC-DD04R-und2083919-008-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-008-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 592.84
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 428.13
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 9,
+      "ship_id": 133,
+      "draft_id": 193,
+      "draft_no": "SWC-DD04R-und2083919-009-DR",
+      "formal_no": "SWC-DD04R-und2083919-009-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-009-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 409.77
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 408.39
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 10,
+      "ship_id": 134,
+      "draft_id": 194,
+      "draft_no": "SWC-DD04R-und2083919-010-DR",
+      "formal_no": "SWC-DD04R-und2083919-010-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-010-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1251.76
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 572.13
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 11,
+      "ship_id": 135,
+      "draft_id": 195,
+      "draft_no": "SWC-DD04R-und2083919-011-DR",
+      "formal_no": "SWC-DD04R-und2083919-011-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-011-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 565.24
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 392.16
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 12,
+      "ship_id": 136,
+      "draft_id": 196,
+      "draft_no": "SWC-DD04R-und2083919-012-DR",
+      "formal_no": "SWC-DD04R-und2083919-012-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 411.12
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-012-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 417.99
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-012-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-012-FM（闸键 drydock-04-GATE-S0136-C000310），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 13,
+      "ship_id": 137,
+      "draft_id": 197,
+      "draft_no": "SWC-DD04R-und2083919-013-DR",
+      "formal_no": "SWC-DD04R-und2083919-013-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 379.14
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-013-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1161.58
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-013-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-013-FM（闸键 drydock-04-GATE-S0137-C000306），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 14,
+      "ship_id": 138,
+      "draft_id": 198,
+      "draft_no": "SWC-DD04R-und2083919-014-DR",
+      "formal_no": "SWC-DD04R-und2083919-014-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 382.87
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-014-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1150.91
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-014-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-014-FM（闸键 drydock-04-GATE-S0138-C000307），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 15,
+      "ship_id": 139,
+      "draft_id": 199,
+      "draft_no": "SWC-DD04R-und2083919-015-DR",
+      "formal_no": "SWC-DD04R-und2083919-015-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 421.38
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-015-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1118.97
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-015-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-015-FM（闸键 drydock-04-GATE-S0139-C000312），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 16,
+      "ship_id": 140,
+      "draft_id": 200,
+      "draft_no": "SWC-DD04R-und2083919-016-DR",
+      "formal_no": "SWC-DD04R-und2083919-016-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-016-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 422.95
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 423.62
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 17,
+      "ship_id": 141,
+      "draft_id": 201,
+      "draft_no": "SWC-DD04R-und2083919-017-DR",
+      "formal_no": "SWC-DD04R-und2083919-017-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-017-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 426.46
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 310.07
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 18,
+      "ship_id": 142,
+      "draft_id": 202,
+      "draft_no": "SWC-DD04R-und2083919-018-DR",
+      "formal_no": "SWC-DD04R-und2083919-018-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 416.3
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-018-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1240.01
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-018-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-018-FM（闸键 drydock-04-GATE-S0142-C000313），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 19,
+      "ship_id": 143,
+      "draft_id": 203,
+      "draft_no": "SWC-DD04R-und2083919-019-DR",
+      "formal_no": "SWC-DD04R-und2083919-019-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-019-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 425.26
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 416.22
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 20,
+      "ship_id": 144,
+      "draft_id": 204,
+      "draft_no": "SWC-DD04R-und2083919-020-DR",
+      "formal_no": "SWC-DD04R-und2083919-020-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-020-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1151.62
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 422.06
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 21,
+      "ship_id": 145,
+      "draft_id": 205,
+      "draft_no": "SWC-DD04R-und2083919-021-DR",
+      "formal_no": "SWC-DD04R-und2083919-021-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 509.6
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-021-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1311.56
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-021-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-021-FM（闸键 drydock-04-GATE-S0145-C000314），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 22,
+      "ship_id": 146,
+      "draft_id": 206,
+      "draft_no": "SWC-DD04R-und2083919-022-DR",
+      "formal_no": "SWC-DD04R-und2083919-022-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-022-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1399.29
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1151.62
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 23,
+      "ship_id": 147,
+      "draft_id": 207,
+      "draft_no": "SWC-DD04R-und2083919-023-DR",
+      "formal_no": "SWC-DD04R-und2083919-023-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 542.84
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-023-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1113.67
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-023-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-023-FM（闸键 drydock-04-GATE-S0147-C000315），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 24,
+      "ship_id": 148,
+      "draft_id": 208,
+      "draft_no": "SWC-DD04R-und2083919-024-DR",
+      "formal_no": "SWC-DD04R-und2083919-024-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-024-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1157.38
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1076.59
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 25,
+      "ship_id": 149,
+      "draft_id": 209,
+      "draft_no": "SWC-DD04R-und2083919-025-DR",
+      "formal_no": "SWC-DD04R-und2083919-025-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1133.26
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-025-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1157.35
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-025-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-025-FM（闸键 drydock-04-GATE-S0149-C000332），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 26,
+      "ship_id": 150,
+      "draft_id": 210,
+      "draft_no": "SWC-DD04R-und2083919-026-DR",
+      "formal_no": "SWC-DD04R-und2083919-026-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1108.71
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-026-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1141.78
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-026-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-026-FM（闸键 drydock-04-GATE-S0150-C000324），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 27,
+      "ship_id": 151,
+      "draft_id": 211,
+      "draft_no": "SWC-DD04R-und2083919-027-DR",
+      "formal_no": "SWC-DD04R-und2083919-027-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 550.92
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-027-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1069.09
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-027-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-027-FM（闸键 drydock-04-GATE-S0151-C000317），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 28,
+      "ship_id": 152,
+      "draft_id": 212,
+      "draft_no": "SWC-DD04R-und2083919-028-DR",
+      "formal_no": "SWC-DD04R-und2083919-028-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1061.24
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-028-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1131.09
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-028-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-028-FM（闸键 drydock-04-GATE-S0152-C000318），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 29,
+      "ship_id": 153,
+      "draft_id": 213,
+      "draft_no": "SWC-DD04R-und2083919-029-DR",
+      "formal_no": "SWC-DD04R-und2083919-029-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-029-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1202.0
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1132.12
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 30,
+      "ship_id": 154,
+      "draft_id": 214,
+      "draft_no": "SWC-DD04R-und2083919-030-DR",
+      "formal_no": "SWC-DD04R-und2083919-030-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-030-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1149.83
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1113.35
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 31,
+      "ship_id": 155,
+      "draft_id": 215,
+      "draft_no": "SWC-DD04R-und2083919-031-DR",
+      "formal_no": "SWC-DD04R-und2083919-031-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-031-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1078.08
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1131.51
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 32,
+      "ship_id": 156,
+      "draft_id": 216,
+      "draft_no": "SWC-DD04R-und2083919-032-DR",
+      "formal_no": "SWC-DD04R-und2083919-032-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 528.24
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-032-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1178.66
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-032-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-032-FM（闸键 drydock-04-GATE-S0156-C000316），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 33,
+      "ship_id": 157,
+      "draft_id": 217,
+      "draft_no": "SWC-DD04R-und2083919-033-DR",
+      "formal_no": "SWC-DD04R-und2083919-033-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1080.95
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-033-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1068.57
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-033-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-033-FM（闸键 drydock-04-GATE-S0157-C000321），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 34,
+      "ship_id": 158,
+      "draft_id": 218,
+      "draft_no": "SWC-DD04R-und2083919-034-DR",
+      "formal_no": "SWC-DD04R-und2083919-034-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1056.63
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-034-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1081.73
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-034-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-034-FM（闸键 drydock-04-GATE-S0158-C000319），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 35,
+      "ship_id": 159,
+      "draft_id": 219,
+      "draft_no": "SWC-DD04R-und2083919-035-DR",
+      "formal_no": "SWC-DD04R-und2083919-035-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1118.74
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-035-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1104.32
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-035-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-035-FM（闸键 drydock-04-GATE-S0159-C000333），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 36,
+      "ship_id": 160,
+      "draft_id": 220,
+      "draft_no": "SWC-DD04R-und2083919-036-DR",
+      "formal_no": "SWC-DD04R-und2083919-036-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1082.02
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-036-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1174.18
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-036-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-036-FM（闸键 drydock-04-GATE-S0160-C000322），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 37,
+      "ship_id": 161,
+      "draft_id": 221,
+      "draft_no": "SWC-DD04R-und2083919-037-DR",
+      "formal_no": "SWC-DD04R-und2083919-037-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1097.25
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-037-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1068.63
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-037-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-037-FM（闸键 drydock-04-GATE-S0161-C000328），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 38,
+      "ship_id": 162,
+      "draft_id": 222,
+      "draft_no": "SWC-DD04R-und2083919-038-DR",
+      "formal_no": "SWC-DD04R-und2083919-038-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-038-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1107.37
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1105.2
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 39,
+      "ship_id": 163,
+      "draft_id": 223,
+      "draft_no": "SWC-DD04R-und2083919-039-DR",
+      "formal_no": "SWC-DD04R-und2083919-039-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-039-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1118.24
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1091.83
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 40,
+      "ship_id": 164,
+      "draft_id": 224,
+      "draft_no": "SWC-DD04R-und2083919-040-DR",
+      "formal_no": "SWC-DD04R-und2083919-040-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1105.02
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-040-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1203.1
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-040-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-040-FM（闸键 drydock-04-GATE-S0164-C000329），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 41,
+      "ship_id": 165,
+      "draft_id": 225,
+      "draft_no": "SWC-DD04R-und2083919-041-DR",
+      "formal_no": "SWC-DD04R-und2083919-041-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-041-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1402.34
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1124.03
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 42,
+      "ship_id": 166,
+      "draft_id": 226,
+      "draft_no": "SWC-DD04R-und2083919-042-DR",
+      "formal_no": "SWC-DD04R-und2083919-042-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1056.01
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-042-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1089.84
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-042-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-042-FM（闸键 drydock-04-GATE-S0166-C000320），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 43,
+      "ship_id": 167,
+      "draft_id": 227,
+      "draft_no": "SWC-DD04R-und2083919-043-DR",
+      "formal_no": "SWC-DD04R-und2083919-043-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-043-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1077.09
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1073.09
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 44,
+      "ship_id": 168,
+      "draft_id": 228,
+      "draft_no": "SWC-DD04R-und2083919-044-DR",
+      "formal_no": "SWC-DD04R-und2083919-044-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1074.8
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-044-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1089.19
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-044-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-044-FM（闸键 drydock-04-GATE-S0168-C000326），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 45,
+      "ship_id": 169,
+      "draft_id": 229,
+      "draft_no": "SWC-DD04R-und2083919-045-DR",
+      "formal_no": "SWC-DD04R-und2083919-045-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1097.89
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-045-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1084.25
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-045-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-045-FM（闸键 drydock-04-GATE-S0169-C000331），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 46,
+      "ship_id": 170,
+      "draft_id": 230,
+      "draft_no": "SWC-DD04R-und2083919-046-DR",
+      "formal_no": "SWC-DD04R-und2083919-046-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-046-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1066.29
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1106.42
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 47,
+      "ship_id": 171,
+      "draft_id": 231,
+      "draft_no": "SWC-DD04R-und2083919-047-DR",
+      "formal_no": "SWC-DD04R-und2083919-047-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-047-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1089.42
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1070.58
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 48,
+      "ship_id": 172,
+      "draft_id": 232,
+      "draft_no": "SWC-DD04R-und2083919-048-DR",
+      "formal_no": "SWC-DD04R-und2083919-048-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1084.24
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-048-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1085.12
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-048-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-048-FM（闸键 drydock-04-GATE-S0172-C000327），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 49,
+      "ship_id": 173,
+      "draft_id": 233,
+      "draft_no": "SWC-DD04R-und2083919-049-DR",
+      "formal_no": "SWC-DD04R-und2083919-049-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1090.37
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-049-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1105.03
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-049-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-049-FM（闸键 drydock-04-GATE-S0173-C000330），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 50,
+      "ship_id": 174,
+      "draft_id": 234,
+      "draft_no": "SWC-DD04R-und2083919-050-DR",
+      "formal_no": "SWC-DD04R-und2083919-050-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-050-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1072.9
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1153.61
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 51,
+      "ship_id": 175,
+      "draft_id": 235,
+      "draft_no": "SWC-DD04R-und2083919-051-DR",
+      "formal_no": "SWC-DD04R-und2083919-051-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-051-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1206.6
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1134.97
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 52,
+      "ship_id": 176,
+      "draft_id": 236,
+      "draft_no": "SWC-DD04R-und2083919-052-DR",
+      "formal_no": "SWC-DD04R-und2083919-052-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-052-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1147.32
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1141.85
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 53,
+      "ship_id": 177,
+      "draft_id": 237,
+      "draft_no": "SWC-DD04R-und2083919-053-DR",
+      "formal_no": "SWC-DD04R-und2083919-053-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1105.76
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-053-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1414.99
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-053-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-053-FM（闸键 drydock-04-GATE-S0177-C000334），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 54,
+      "ship_id": 178,
+      "draft_id": 238,
+      "draft_no": "SWC-DD04R-und2083919-054-DR",
+      "formal_no": "SWC-DD04R-und2083919-054-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1067.18
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-054-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1255.18
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-054-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-054-FM（闸键 drydock-04-GATE-S0178-C000323），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 55,
+      "ship_id": 179,
+      "draft_id": 239,
+      "draft_no": "SWC-DD04R-und2083919-055-DR",
+      "formal_no": "SWC-DD04R-und2083919-055-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1064.5
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-055-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1084.53
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-055-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-055-FM（闸键 drydock-04-GATE-S0179-C000325），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 56,
+      "ship_id": 180,
+      "draft_id": 240,
+      "draft_no": "SWC-DD04R-und2083919-056-DR",
+      "formal_no": "SWC-DD04R-und2083919-056-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1158.14
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-056-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1206.53
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-056-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-056-FM（闸键 drydock-04-GATE-S0180-C000352），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 57,
+      "ship_id": 181,
+      "draft_id": 241,
+      "draft_no": "SWC-DD04R-und2083919-057-DR",
+      "formal_no": "SWC-DD04R-und2083919-057-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1122.48
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-057-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1135.51
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-057-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-057-FM（闸键 drydock-04-GATE-S0181-C000347），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 58,
+      "ship_id": 182,
+      "draft_id": 242,
+      "draft_no": "SWC-DD04R-und2083919-058-DR",
+      "formal_no": "SWC-DD04R-und2083919-058-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-058-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1444.15
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1306.04
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 59,
+      "ship_id": 183,
+      "draft_id": 243,
+      "draft_no": "SWC-DD04R-und2083919-059-DR",
+      "formal_no": "SWC-DD04R-und2083919-059-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-059-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1502.58
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1108.39
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 60,
+      "ship_id": 184,
+      "draft_id": 244,
+      "draft_no": "SWC-DD04R-und2083919-060-DR",
+      "formal_no": "SWC-DD04R-und2083919-060-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-060-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1094.93
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1109.04
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 61,
+      "ship_id": 185,
+      "draft_id": 245,
+      "draft_no": "SWC-DD04R-und2083919-061-DR",
+      "formal_no": "SWC-DD04R-und2083919-061-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1097.13
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-061-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1312.7
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-061-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-061-FM（闸键 drydock-04-GATE-S0185-C000345），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 62,
+      "ship_id": 186,
+      "draft_id": 246,
+      "draft_no": "SWC-DD04R-und2083919-062-DR",
+      "formal_no": "SWC-DD04R-und2083919-062-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-062-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1407.34
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1160.53
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 63,
+      "ship_id": 187,
+      "draft_id": 247,
+      "draft_no": "SWC-DD04R-und2083919-063-DR",
+      "formal_no": "SWC-DD04R-und2083919-063-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1130.0
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-063-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1105.97
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-063-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-063-FM（闸键 drydock-04-GATE-S0187-C000339），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 64,
+      "ship_id": 188,
+      "draft_id": 248,
+      "draft_no": "SWC-DD04R-und2083919-064-DR",
+      "formal_no": "SWC-DD04R-und2083919-064-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-064-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1182.38
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1129.44
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 65,
+      "ship_id": 189,
+      "draft_id": 249,
+      "draft_no": "SWC-DD04R-und2083919-065-DR",
+      "formal_no": "SWC-DD04R-und2083919-065-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1099.5
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-065-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1324.02
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-065-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-065-FM（闸键 drydock-04-GATE-S0189-C000346），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 66,
+      "ship_id": 190,
+      "draft_id": 250,
+      "draft_no": "SWC-DD04R-und2083919-066-DR",
+      "formal_no": "SWC-DD04R-und2083919-066-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-066-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1231.57
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1087.08
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 67,
+      "ship_id": 191,
+      "draft_id": 251,
+      "draft_no": "SWC-DD04R-und2083919-067-DR",
+      "formal_no": "SWC-DD04R-und2083919-067-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-067-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1507.72
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1116.19
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 68,
+      "ship_id": 192,
+      "draft_id": 252,
+      "draft_no": "SWC-DD04R-und2083919-068-DR",
+      "formal_no": "SWC-DD04R-und2083919-068-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1114.57
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-068-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1208.48
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-068-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-068-FM（闸键 drydock-04-GATE-S0192-C000335），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 69,
+      "ship_id": 193,
+      "draft_id": 253,
+      "draft_no": "SWC-DD04R-und2083919-069-DR",
+      "formal_no": "SWC-DD04R-und2083919-069-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1114.31
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-069-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1157.7
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-069-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-069-FM（闸键 drydock-04-GATE-S0193-C000338），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 70,
+      "ship_id": 194,
+      "draft_id": 254,
+      "draft_no": "SWC-DD04R-und2083919-070-DR",
+      "formal_no": "SWC-DD04R-und2083919-070-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1123.62
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-070-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1403.81
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-070-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-070-FM（闸键 drydock-04-GATE-S0194-C000348），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 71,
+      "ship_id": 195,
+      "draft_id": 255,
+      "draft_no": "SWC-DD04R-und2083919-071-DR",
+      "formal_no": "SWC-DD04R-und2083919-071-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-071-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1170.05
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1088.31
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 72,
+      "ship_id": 196,
+      "draft_id": 256,
+      "draft_no": "SWC-DD04R-und2083919-072-DR",
+      "formal_no": "SWC-DD04R-und2083919-072-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-072-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1267.3
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1132.9
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 73,
+      "ship_id": 197,
+      "draft_id": 257,
+      "draft_no": "SWC-DD04R-und2083919-073-DR",
+      "formal_no": "SWC-DD04R-und2083919-073-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1155.42
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-073-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1089.44
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-073-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-073-FM（闸键 drydock-04-GATE-S0197-C000343），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 74,
+      "ship_id": 198,
+      "draft_id": 258,
+      "draft_no": "SWC-DD04R-und2083919-074-DR",
+      "formal_no": "SWC-DD04R-und2083919-074-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1173.17
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-074-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1399.0
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-074-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-074-FM（闸键 drydock-04-GATE-S0198-C000355），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 75,
+      "ship_id": 199,
+      "draft_id": 259,
+      "draft_no": "SWC-DD04R-und2083919-075-DR",
+      "formal_no": "SWC-DD04R-und2083919-075-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1126.63
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-075-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1256.78
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-075-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-075-FM（闸键 drydock-04-GATE-S0199-C000340），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 76,
+      "ship_id": 200,
+      "draft_id": 260,
+      "draft_no": "SWC-DD04R-und2083919-076-DR",
+      "formal_no": "SWC-DD04R-und2083919-076-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-076-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1504.57
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1099.73
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 77,
+      "ship_id": 201,
+      "draft_id": 261,
+      "draft_no": "SWC-DD04R-und2083919-077-DR",
+      "formal_no": "SWC-DD04R-und2083919-077-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-077-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1129.95
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1155.39
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 78,
+      "ship_id": 202,
+      "draft_id": 262,
+      "draft_no": "SWC-DD04R-und2083919-078-DR",
+      "formal_no": "SWC-DD04R-und2083919-078-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1131.05
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-078-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1105.0
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-078-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-078-FM（闸键 drydock-04-GATE-S0202-C000341），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 79,
+      "ship_id": 203,
+      "draft_id": 263,
+      "draft_no": "SWC-DD04R-und2083919-079-DR",
+      "formal_no": "SWC-DD04R-und2083919-079-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-079-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1341.91
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1107.16
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 80,
+      "ship_id": 204,
+      "draft_id": 264,
+      "draft_no": "SWC-DD04R-und2083919-080-DR",
+      "formal_no": "SWC-DD04R-und2083919-080-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1202.64
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-080-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1259.6
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-080-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-080-FM（闸键 drydock-04-GATE-S0204-C000349），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 81,
+      "ship_id": 205,
+      "draft_id": 265,
+      "draft_no": "SWC-DD04R-und2083919-081-DR",
+      "formal_no": "SWC-DD04R-und2083919-081-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1401.01
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-081-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1403.85
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-081-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-081-FM（闸键 drydock-04-GATE-S0205-C000371），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 82,
+      "ship_id": 206,
+      "draft_id": 266,
+      "draft_no": "SWC-DD04R-und2083919-082-DR",
+      "formal_no": "SWC-DD04R-und2083919-082-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1158.0
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-082-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1396.93
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-082-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-082-FM（闸键 drydock-04-GATE-S0206-C000344），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 83,
+      "ship_id": 207,
+      "draft_id": 267,
+      "draft_no": "SWC-DD04R-und2083919-083-DR",
+      "formal_no": "SWC-DD04R-und2083919-083-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-083-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1107.68
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1087.5
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 84,
+      "ship_id": 208,
+      "draft_id": 268,
+      "draft_no": "SWC-DD04R-und2083919-084-DR",
+      "formal_no": "SWC-DD04R-und2083919-084-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1240.64
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-084-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1392.92
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-084-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-084-FM（闸键 drydock-04-GATE-S0208-C000368），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 85,
+      "ship_id": 209,
+      "draft_id": 269,
+      "draft_no": "SWC-DD04R-und2083919-085-DR",
+      "formal_no": "SWC-DD04R-und2083919-085-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1115.07
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-085-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1500.15
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-085-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-085-FM（闸键 drydock-04-GATE-S0209-C000351），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 86,
+      "ship_id": 210,
+      "draft_id": 270,
+      "draft_no": "SWC-DD04R-und2083919-086-DR",
+      "formal_no": "SWC-DD04R-und2083919-086-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1081.35
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-086-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1100.29
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-086-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-086-FM（闸键 drydock-04-GATE-S0210-C000336），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 87,
+      "ship_id": 211,
+      "draft_id": 271,
+      "draft_no": "SWC-DD04R-und2083919-087-DR",
+      "formal_no": "SWC-DD04R-und2083919-087-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-087-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1281.12
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1105.16
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 88,
+      "ship_id": 212,
+      "draft_id": 272,
+      "draft_no": "SWC-DD04R-und2083919-088-DR",
+      "formal_no": "SWC-DD04R-und2083919-088-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1071.16
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-088-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1114.42
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-088-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-088-FM（闸键 drydock-04-GATE-S0212-C000337），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 89,
+      "ship_id": 213,
+      "draft_id": 273,
+      "draft_no": "SWC-DD04R-und2083919-089-DR",
+      "formal_no": "SWC-DD04R-und2083919-089-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1122.42
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-089-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1281.61
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-089-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-089-FM（闸键 drydock-04-GATE-S0213-C000342），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 90,
+      "ship_id": 214,
+      "draft_id": 274,
+      "draft_no": "SWC-DD04R-und2083919-090-DR",
+      "formal_no": "SWC-DD04R-und2083919-090-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-090-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1127.1
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1115.36
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 91,
+      "ship_id": 215,
+      "draft_id": 275,
+      "draft_no": "SWC-DD04R-und2083919-091-DR",
+      "formal_no": "SWC-DD04R-und2083919-091-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-091-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1110.89
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1115.66
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 92,
+      "ship_id": 216,
+      "draft_id": 276,
+      "draft_no": "SWC-DD04R-und2083919-092-DR",
+      "formal_no": "SWC-DD04R-und2083919-092-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-092-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1204.25
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1119.52
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 93,
+      "ship_id": 217,
+      "draft_id": 277,
+      "draft_no": "SWC-DD04R-und2083919-093-DR",
+      "formal_no": "SWC-DD04R-und2083919-093-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 444.92
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-093-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1195.77
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-093-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-093-FM（闸键 drydock-04-GATE-S0217-C000311），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 94,
+      "ship_id": 218,
+      "draft_id": 278,
+      "draft_no": "SWC-DD04R-und2083919-094-DR",
+      "formal_no": "SWC-DD04R-und2083919-094-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-094-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1185.19
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1149.13
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 95,
+      "ship_id": 219,
+      "draft_id": 279,
+      "draft_no": "SWC-DD04R-und2083919-095-DR",
+      "formal_no": "SWC-DD04R-und2083919-095-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1243.84
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-095-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1197.7
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-095-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-095-FM（闸键 drydock-04-GATE-S0219-C000358），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 96,
+      "ship_id": 220,
+      "draft_id": 280,
+      "draft_no": "SWC-DD04R-und2083919-096-DR",
+      "formal_no": "SWC-DD04R-und2083919-096-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1107.46
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-096-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1154.51
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-096-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-096-FM（闸键 drydock-04-GATE-S0220-C000350），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 97,
+      "ship_id": 221,
+      "draft_id": 281,
+      "draft_no": "SWC-DD04R-und2083919-097-DR",
+      "formal_no": "SWC-DD04R-und2083919-097-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-097-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1118.51
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1104.89
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 98,
+      "ship_id": 222,
+      "draft_id": 282,
+      "draft_no": "SWC-DD04R-und2083919-098-DR",
+      "formal_no": "SWC-DD04R-und2083919-098-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1123.27
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-098-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1241.07
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-098-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-098-FM（闸键 drydock-04-GATE-S0222-C000356），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 99,
+      "ship_id": 223,
+      "draft_id": 283,
+      "draft_no": "SWC-DD04R-und2083919-099-DR",
+      "formal_no": "SWC-DD04R-und2083919-099-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1121.51
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-099-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1116.54
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-099-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-099-FM（闸键 drydock-04-GATE-S0223-C000353），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 100,
+      "ship_id": 224,
+      "draft_id": 284,
+      "draft_no": "SWC-DD04R-und2083919-100-DR",
+      "formal_no": "SWC-DD04R-und2083919-100-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-100-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1284.19
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1165.7
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 101,
+      "ship_id": 225,
+      "draft_id": 285,
+      "draft_no": "SWC-DD04R-und2083919-101-DR",
+      "formal_no": "SWC-DD04R-und2083919-101-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1146.42
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-101-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1125.87
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-101-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-101-FM（闸键 drydock-04-GATE-S0225-C000362），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 102,
+      "ship_id": 226,
+      "draft_id": 286,
+      "draft_no": "SWC-DD04R-und2083919-102-DR",
+      "formal_no": "SWC-DD04R-und2083919-102-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1112.23
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-102-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1164.25
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-102-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-102-FM（闸键 drydock-04-GATE-S0226-C000363），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 103,
+      "ship_id": 227,
+      "draft_id": 287,
+      "draft_no": "SWC-DD04R-und2083919-103-DR",
+      "formal_no": "SWC-DD04R-und2083919-103-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1121.1
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-103-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1149.24
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-103-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-103-FM（闸键 drydock-04-GATE-S0227-C000354），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 104,
+      "ship_id": 228,
+      "draft_id": 288,
+      "draft_no": "SWC-DD04R-und2083919-104-DR",
+      "formal_no": "SWC-DD04R-und2083919-104-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-104-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1236.94
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1121.43
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 105,
+      "ship_id": 229,
+      "draft_id": 289,
+      "draft_no": "SWC-DD04R-und2083919-105-DR",
+      "formal_no": "SWC-DD04R-und2083919-105-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1113.74
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-105-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1154.21
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-105-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-105-FM（闸键 drydock-04-GATE-S0229-C000359），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 106,
+      "ship_id": 230,
+      "draft_id": 290,
+      "draft_no": "SWC-DD04R-und2083919-106-DR",
+      "formal_no": "SWC-DD04R-und2083919-106-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-106-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1169.14
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1164.63
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 107,
+      "ship_id": 231,
+      "draft_id": 291,
+      "draft_no": "SWC-DD04R-und2083919-107-DR",
+      "formal_no": "SWC-DD04R-und2083919-107-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1158.1
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-107-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1118.97
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-107-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-107-FM（闸键 drydock-04-GATE-S0231-C000364），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 108,
+      "ship_id": 232,
+      "draft_id": 292,
+      "draft_no": "SWC-DD04R-und2083919-108-DR",
+      "formal_no": "SWC-DD04R-und2083919-108-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1122.39
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-108-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1132.55
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-108-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-108-FM（闸键 drydock-04-GATE-S0232-C000365），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 109,
+      "ship_id": 233,
+      "draft_id": 293,
+      "draft_no": "SWC-DD04R-und2083919-109-DR",
+      "formal_no": "SWC-DD04R-und2083919-109-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-109-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1128.55
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1131.29
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 110,
+      "ship_id": 234,
+      "draft_id": 294,
+      "draft_no": "SWC-DD04R-und2083919-110-DR",
+      "formal_no": "SWC-DD04R-und2083919-110-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1108.46
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-110-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1135.17
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-110-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-110-FM（闸键 drydock-04-GATE-S0234-C000357），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 111,
+      "ship_id": 235,
+      "draft_id": 295,
+      "draft_no": "SWC-DD04R-und2083919-111-DR",
+      "formal_no": "SWC-DD04R-und2083919-111-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1125.3
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-111-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1138.47
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-111-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-111-FM（闸键 drydock-04-GATE-S0235-C000366），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 112,
+      "ship_id": 236,
+      "draft_id": 296,
+      "draft_no": "SWC-DD04R-und2083919-112-DR",
+      "formal_no": "SWC-DD04R-und2083919-112-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1138.18
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-112-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1145.71
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-112-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-112-FM（闸键 drydock-04-GATE-S0236-C000367），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 113,
+      "ship_id": 237,
+      "draft_id": 297,
+      "draft_no": "SWC-DD04R-und2083919-113-DR",
+      "formal_no": "SWC-DD04R-und2083919-113-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-113-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1163.75
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1145.91
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 114,
+      "ship_id": 238,
+      "draft_id": 298,
+      "draft_no": "SWC-DD04R-und2083919-114-DR",
+      "formal_no": "SWC-DD04R-und2083919-114-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1126.0
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-114-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1201.21
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-114-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-114-FM（闸键 drydock-04-GATE-S0238-C000361），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 115,
+      "ship_id": 239,
+      "draft_id": 299,
+      "draft_no": "SWC-DD04R-und2083919-115-DR",
+      "formal_no": "SWC-DD04R-und2083919-115-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-115-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1236.93
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1146.33
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 116,
+      "ship_id": 240,
+      "draft_id": 300,
+      "draft_no": "SWC-DD04R-und2083919-116-DR",
+      "formal_no": "SWC-DD04R-und2083919-116-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1111.92
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-116-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1220.28
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-116-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-116-FM（闸键 drydock-04-GATE-S0240-C000360），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 117,
+      "ship_id": 241,
+      "draft_id": 301,
+      "draft_no": "SWC-DD04R-und2083919-117-DR",
+      "formal_no": "SWC-DD04R-und2083919-117-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1144.12
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-117-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1168.41
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-117-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-117-FM（闸键 drydock-04-GATE-S0241-C000369），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 118,
+      "ship_id": 242,
+      "draft_id": 302,
+      "draft_no": "SWC-DD04R-und2083919-118-DR",
+      "formal_no": "SWC-DD04R-und2083919-118-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-118-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1152.86
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 440.86
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 119,
+      "ship_id": 243,
+      "draft_id": 303,
+      "draft_no": "SWC-DD04R-und2083919-119-DR",
+      "formal_no": "SWC-DD04R-und2083919-119-FM",
+      "winner": "archive",
+      "issue": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-119-DR 已处于「已归档」，drydock-04-正式签发作废草案闸 正式签发闸拒绝回刷：该草案游标已当场拆分（草案归档只读：race-archive-04 同刻归档）；请改读正式独占列表",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1146.1
+      },
+      "archive": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1137.32
+      },
+      "formal_port_cert_nos": [],
+      "draft_shadow_status": "已归档",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案已归档只读：草案归档只读：race-archive-04 同刻归档；当前独占正式证 —（闸键 无闸键），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    },
+    {
+      "pair": 120,
+      "ship_id": 244,
+      "draft_id": 304,
+      "draft_no": "SWC-DD04R-und2083919-120-DR",
+      "formal_no": "SWC-DD04R-und2083919-120-FM",
+      "winner": "issue",
+      "issue": {
+        "status": 200,
+        "ok": true,
+        "error": null,
+        "code": null,
+        "ms": 1163.88
+      },
+      "archive": {
+        "status": 409,
+        "ok": false,
+        "error": "草案 SWC-DD04R-und2083919-120-DR 已处于「作废」，drydock-04-正式签发作废草案闸 归档闸拒绝回刷：草案游标已拆分（已转正为正式证（drydock-04 闸）），归档投影只读",
+        "code": "GATE_CURSOR_SPLIT",
+        "ms": 1173.31
+      },
+      "formal_port_cert_nos": [
+        "SWC-DD04R-und2083919-120-FM"
+      ],
+      "draft_shadow_status": "作废",
+      "draft_actionable": false,
+      "draft_disabled_reason": "草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-DD04R-und2083919-120-FM（闸键 drydock-04-GATE-S0244-C000370），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）",
+      "violations": []
+    }
+  ]
+}

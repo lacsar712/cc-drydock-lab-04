@@ -1,0 +1,64 @@
+INFO:     Started server process [1650]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:12923 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52412 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52416 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52432 - "POST /login HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:52434 - "GET /ships HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52444 - "GET /api/ships HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52448 - "GET /api/certificates/formal?ship_id=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52458 - "GET /api/certificates/draft-archive?ship_id=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52466 - "POST /api/certificates/draft/3/issue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52470 - "GET /api/certificates/formal?ship_id=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52484 - "GET /api/certificates/draft-archive?ship_id=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52498 - "GET /api/certificates/reconcile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52508 - "POST /api/certificates/draft/3/issue HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:52520 - "POST /api/certificates/draft/3/archive HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:52522 - "GET /api/certificates/formal?ship_id=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52538 - "POST /login HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:52550 - "GET /ships HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52554 - "POST /api/certificates/draft/3/issue HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:52556 - "POST /api/certificates/draft/3/archive HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:52566 - "GET /seaworth-cert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52578 - "GET /static/js/pages/seaworth_cert.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52588 - "GET /static/css/drydock.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52594 - "GET /ships HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52610 - "GET /static/js/pages/ships.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52626 - "GET /api/ships HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52642 - "GET /api/ships/4/cert-readiness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52648 - "GET /exit-survey HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52656 - "GET /static/js/pages/exit_survey.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52672 - "POST /api/surveys HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52674 - "GET /api/surveys?ship_id=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52680 - "GET /api/ships HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52682 - "GET /defect-grading HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52696 - "GET /static/js/pages/defect_grading.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52706 - "GET /api/defects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52712 - "POST /api/ships HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52724 - "POST /api/certificates/draft HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52740 - "POST /api/defects HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52756 - "POST /api/defects/3/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52762 - "GET /api/defects?ship_id=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52772 - "GET /api/certificates/reconcile?ship_id=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52786 - "GET /api/ships/5/cert-readiness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52796 - "GET /detention-vault HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /static/js/pages/detention_vault.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52802 - "GET /api/vault HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52818 - "GET /api/certificates/reconcile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51790 - "POST /login HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:51802 - "GET /session-info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51810 - "GET /session-info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51822 - "GET /api/certificates/formal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51832 - "GET /api/certificates/draft-archive HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51844 - "GET /api/certificates/reconcile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51848 - "GET /session-info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51854 - "GET /session-info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51866 - "GET /api/certificates/formal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51874 - "GET /api/certificates/draft-archive HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51878 - "GET /api/certificates/reconcile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57690 - "GET /login HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1650]

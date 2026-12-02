@@ -1,0 +1,30 @@
+[patrol-dd04 08:38:41] 服务可达：http://127.0.0.1:12923/login -> 200
+[patrol-dd04 08:38:41] PASS [全局] auth-login dispatcher 登录 — login status=200
+[patrol-dd04 08:38:41] PASS [适航放行证] hy-find 种子船 恒岳粮运（IMO 9022881）存在
+[patrol-dd04 08:38:41] PASS [适航放行证] fixture-before-formal 签发前正式口挂旧正式 SWC-2025-901-FM（回填闸）
+[patrol-dd04 08:38:41] PASS [适航放行证] fixture-before-draft-clickable 签发前替代草案 SWC-2026-044-DR 在影口且 actionable=True（复现「草案钮仍可点」）
+[patrol-dd04 08:38:41] POST /api/certificates/draft/3/issue SWC-2026-044-FM -> 200 gate=drydock-04-GATE-S0004-C000004
+[patrol-dd04 08:38:41] PASS [适航放行证] hy-issue-gate 恒岳草案经 04 闸签发 SWC-2026-044-FM 成功并返回 drydock-04-GATE 闸键 — drydock-04-GATE-S0004-C000004
+[patrol-dd04 08:38:41] PASS [适航放行证] formal-exclusive-hy 正式口恒岳恰一条且为 SWC-2026-044-FM，带闸键/指纹，port=formal-exclusive
+[patrol-dd04 08:38:41] PASS [适航放行证] shadow-draft-split 源草案 D 当场拆为「作废」、actionable=False、read_only=True 且拒因可读 — 草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-2026-044-FM（闸键 drydock-04-GATE-S0004-C000004），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）
+[patrol-dd04 08:38:41] PASS [适航放行证] shadow-old-formal-void 旧正式 SWC-2025-901-FM 同事务被替代并进入影轨（状态=作废，不计正式）
+[patrol-dd04 08:38:41] PASS [适航放行证] two-ports-not-merged 两口 port 标记不同且正式证不出现在影口（无共用合并口）
+[patrol-dd04 08:38:41] PASS [适航放行证] replay-issue-rejected 对已拆分草案重复签发 → 4xx 且拒因可读
+[patrol-dd04 08:38:41] PASS [适航放行证] replay-archive-rejected 对已拆分草案重复归档 → 4xx 且拒因可读
+[patrol-dd04 08:38:41] PASS [适航放行证] replay-no-growth 重放后正式独占集合仍恰一条（不双成功、不增长）
+[patrol-dd04 08:38:41] PASS [适航放行证] observer-403 observer 签发/归档均 403 只读守卫
+[patrol-dd04 08:38:41] PASS [适航放行证] page-seaworth-html GET /seaworth-cert 200 且含骨签/双轨容器 — status=200 bytes=2310
+[patrol-dd04 08:38:41] PASS [适航放行证] page-seaworth-js seaworth_cert.js 200 且对接三个分轨口与卡片/拒因渲染 — status=200 bytes=12273
+[patrol-dd04 08:38:41] PASS [适航放行证] page-seaworth-css drydock.css 200 且含 04 双轨样式 — status=200 bytes=18138
+[patrol-dd04 08:38:41] PASS [船名册] page-ships-assets 船名册 HTML/JS 200 且 JS 含正式证列（formal_cert_no/cert_gate_key） — html=200 js=200
+[patrol-dd04 08:38:41] PASS [船名册] ships-row-formal-cert /api/ships 恒岳行挂独占正式证 SWC-2026-044-FM 与闸键
+[patrol-dd04 08:38:41] PASS [船名册] ships-cert-readiness /api/ships/{id}/cert-readiness 为 formal-exclusive 且 formal_ready=true
+[patrol-dd04 08:38:41] PASS [出坞贯验] page-exit-assets 出坞贯验 HTML/JS 200 — html=200 js=200 bytes=2379
+[patrol-dd04 08:38:41] PASS [出坞贯验] exit-checklist-cert-ready 为恒岳建贯验单 EX-DD04-PATROL-083841，checklist.cert_ready=true（闸轨正式证；不 complete）
+[patrol-dd04 08:38:41] PASS [出坞贯验] exit-not-completed 巡检贯验单保持「待贯验/未放行」，未触发船态转已出坞
+[patrol-dd04 08:38:41] PASS [缺陷分级] page-defect-assets 缺陷分级 HTML/JS 200 且种子缺陷在账 — html=200 js=200 seeded=['DEF-HULL-01', 'DEF-HULL-09']
+[patrol-dd04 08:38:41] PASS [缺陷分级] defect-confirmed-no-cert-rescue 巡逻船 A 级缺陷已确认，但草案船对账仍 draft_only/formal_ready=False/无闸键，缺陷分级不参与适航齐套（defect_triage 单点救不齐三红）
+[patrol-dd04 08:38:41] PASS [扣留匣] page-vault-assets 扣留匣 HTML/JS 200 — html=200 js=200
+[patrol-dd04 08:38:41] PASS [扣留匣] vault-hold-07 VAULT-HOLD-07 仍「扣留中」且 held_items 含「旧适航证正本」（巡检不放行）
+[patrol-dd04 08:38:41] PASS [全局对账] reconcile-bone-and-zero-misclass 影子对账骨签全等且 summary.misclassified=0
+[patrol-dd04 08:38:41] PASS [全局对账] reconcile-hy-track-split 恒岳对账 formal_ready=True；D 与旧 FM 均在影册且 counts_as_formal=False

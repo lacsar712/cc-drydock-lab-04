@@ -8,7 +8,7 @@ from typing import Any
 from db import connect, execute, fetch_all, fetch_one
 from services.hull_thickness import list_readings
 from services.repair_ticket import list_work_orders
-from services.seaworth_cert import list_certificates
+from services.seaworth_cert import get_authoritative_formal
 
 
 def list_surveys(ship_id: int | None = None) -> list[dict[str, Any]]:
@@ -23,13 +23,35 @@ def list_surveys(ship_id: int | None = None) -> list[dict[str, Any]]:
         return fetch_all(conn, sql + " ORDER BY e.id DESC")
 
 
+def cert_readiness(ship_id: int) -> dict[str, Any]:
+    """出坞贯验侧的适航对照口（drydock-04）：只读闸键正式独占集合。
+
+    草案/作废/已归档影子一律不计 cert_ready，杜绝影子误标齐套的假绿。
+    """
+    formal = get_authoritative_formal(int(ship_id))
+    if formal and formal.get("status") == "正式":
+        return {
+            "port": "formal-exclusive",
+            "cert_ready": True,
+            "formal_cert_no": formal.get("cert_no"),
+            "gate_key": formal.get("gate_key"),
+            "reason": f"闸键正式证 {formal.get('cert_no')} 已落闸",
+        }
+    return {
+        "port": "formal-exclusive",
+        "cert_ready": False,
+        "formal_cert_no": None,
+        "gate_key": None,
+        "reason": "独占正式集合为空：草案影不计入 cert_ready（drydock-04 闸）",
+    }
+
+
 def build_checklist(ship_id: int) -> dict[str, bool]:
     readings = list_readings(ship_id)
     thickness_ok = all(r.get("verdict") != "不合格" for r in readings)
     open_wo = [w for w in list_work_orders(ship_id) if w.get("status") != "已关闭"]
     hull_ok = len(open_wo) == 0
-    certs = list_certificates(ship_id)
-    cert_ready = any(c.get("status") == "正式" for c in certs)
+    cert_ready = bool(cert_readiness(ship_id)["cert_ready"])
     return {
         "hull_repair": hull_ok,
         "thickness_ok": thickness_ok,

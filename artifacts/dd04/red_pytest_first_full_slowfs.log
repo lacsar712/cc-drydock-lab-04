@@ -1,0 +1,362 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/test_dd_f04_a.py::test_a00_fixture_hengyue_has_formal_and_active_draft FAILED [  7%]
+tests/test_dd_f04_a.py::test_a01_after_formal_issue_draft_cursor_is_voided_and_dead FAILED [ 14%]
+tests/test_dd_f04_a.py::test_a02_formal_and_draft_are_separate_read_ports_not_merged FAILED [ 21%]
+tests/test_dd_f04_a.py::test_a03_observer_cannot_issue_or_archive FAILED [ 28%]
+tests/test_dd_f04_a.py::test_a04_ports_require_login[/api/certificates/formal] PASSED [ 35%]
+tests/test_dd_f04_a.py::test_a04_ports_require_login[/api/certificates/draft-archive] PASSED [ 42%]
+tests/test_dd_f04_b.py::test_b01_seaworth_reconcile_must_not_count_draft_shadow_as_formal FAILED [ 50%]
+tests/test_dd_f04_b.py::test_b02_ship_registry_list_reads_exclusive_formal_track FAILED [ 57%]
+tests/test_dd_f04_b.py::test_b03_exit_survey_cert_ready_uses_gate_port_not_draft_shadow PASSED [ 64%]
+tests/test_dd_f04_b.py::test_b04_defect_triage_check_cannot_single_point_rescue_three_reds FAILED [ 71%]
+tests/test_dd_f04_b.py::test_b05_hengyue_reconcile_after_issue_is_green_without_merge_fake FAILED [ 78%]
+tests/test_dd_f04_c.py::test_c01_issue_vs_archive_concurrent_never_double_success FAILED [ 85%]
+tests/test_dd_f04_c.py::test_c02_two_concurrent_issues_same_draft_single_formal FAILED [ 92%]
+tests/test_dd_f04_c.py::test_c03_http_issue_then_archive_on_stale_client_is_refused FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_a00_fixture_hengyue_has_formal_and_active_draft _____________
+
+    def test_a00_fixture_hengyue_has_formal_and_active_draft() -> None:
+        """夹具本身成立：恒岳有旧正式证，且替代草案在草案影口处于可操作态。"""
+        lab = Lab(prefix="dd04-a00-")
+        try:
+            lab.login()
+            hy = lab.ship_by_name(HY_NAME)
+            assert hy is not None, "种子必须包含恒岳粮运"
+            assert hy["imo_code"] == "9022881"
+    
+>           shadows = lab.certs("/api/certificates/draft-archive", int(hy["id"]))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_a.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dd04_support.Lab object at 0x7daf8a457b50>
+path = '/api/certificates/draft-archive', ship_id = 4
+
+    def certs(self, path: str, ship_id: int | None = None) -> list[dict[str, Any]]:
+        url = path if ship_id is None else f"{path}?ship_id={ship_id}"
+        resp = self.get(url)
+>       assert resp.status_code == 200, f"{url} -> {resp.status_code} {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: /api/certificates/draft-archive?ship_id=4 -> 404 Not Found
+
+tests/dd04_support.py:81: AssertionError
+_________ test_a01_after_formal_issue_draft_cursor_is_voided_and_dead __________
+
+    def test_a01_after_formal_issue_draft_cursor_is_voided_and_dead() -> None:
+        """核心夹具：正式签发成功后，草案钮（签发/归档）必须死，正式账与草案不得双可点。"""
+        lab = Lab(prefix="dd04-a01-")
+        try:
+            lab.login()
+            hy = lab.ship_by_name(HY_NAME)
+            sid = int(hy["id"])
+    
+>           draft = _find_row(lab.certs("/api/certificates/draft-archive", sid), HY_DRAFT_NO)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_a.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dd04_support.Lab object at 0x7daf89e23290>
+path = '/api/certificates/draft-archive', ship_id = 4
+
+    def certs(self, path: str, ship_id: int | None = None) -> list[dict[str, Any]]:
+        url = path if ship_id is None else f"{path}?ship_id={ship_id}"
+        resp = self.get(url)
+>       assert resp.status_code == 200, f"{url} -> {resp.status_code} {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: /api/certificates/draft-archive?ship_id=4 -> 404 Not Found
+
+tests/dd04_support.py:81: AssertionError
+_________ test_a02_formal_and_draft_are_separate_read_ports_not_merged _________
+
+    def test_a02_formal_and_draft_are_separate_read_ports_not_merged() -> None:
+        """两个读口分轨：载荷端口标记不同；正式口无草案，影口无正式证。"""
+        lab = Lab(prefix="dd04-a02-")
+        try:
+            lab.login()
+            hy = lab.ship_by_name(HY_NAME)
+            sid = int(hy["id"])
+>           draft = _find_row(lab.certs("/api/certificates/draft-archive", sid), HY_DRAFT_NO)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_a.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dd04_support.Lab object at 0x7daf89ea5b90>
+path = '/api/certificates/draft-archive', ship_id = 4
+
+    def certs(self, path: str, ship_id: int | None = None) -> list[dict[str, Any]]:
+        url = path if ship_id is None else f"{path}?ship_id={ship_id}"
+        resp = self.get(url)
+>       assert resp.status_code == 200, f"{url} -> {resp.status_code} {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: /api/certificates/draft-archive?ship_id=4 -> 404 Not Found
+
+tests/dd04_support.py:81: AssertionError
+__________________ test_a03_observer_cannot_issue_or_archive ___________________
+
+    def test_a03_observer_cannot_issue_or_archive() -> None:
+        """只读账号点草案钮必须 403，且拒因来自写守卫。"""
+        lab = Lab(prefix="dd04-a03-")
+        try:
+            lab.login("dispatcher")
+            hy = lab.ship_by_name(HY_NAME)
+>           draft = _find_row(lab.certs("/api/certificates/draft-archive", int(hy["id"])), HY_DRAFT_NO)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_a.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dd04_support.Lab object at 0x7daf89e3b890>
+path = '/api/certificates/draft-archive', ship_id = 4
+
+    def certs(self, path: str, ship_id: int | None = None) -> list[dict[str, Any]]:
+        url = path if ship_id is None else f"{path}?ship_id={ship_id}"
+        resp = self.get(url)
+>       assert resp.status_code == 200, f"{url} -> {resp.status_code} {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: /api/certificates/draft-archive?ship_id=4 -> 404 Not Found
+
+tests/dd04_support.py:81: AssertionError
+______ test_b01_seaworth_reconcile_must_not_count_draft_shadow_as_formal _______
+
+    def test_b01_seaworth_reconcile_must_not_count_draft_shadow_as_formal() -> None:
+        """seaworth_cert 切口：影子对账对纯草案船必须判 formal_ready=False 且 misclassified=0。"""
+        lab = Lab(prefix="dd04-b01-")
+        try:
+            lab.login()
+            sid, did, cert_no = _make_draft_only_ship(lab, "01")
+    
+>           reconcile = lab.service("services.cert_reconcile")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_b.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/dd04_support.py:87: in service
+    return importlib.import_module(module_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1206: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1178: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'services.cert_reconcile'
+import_ = <function _gcd_import at 0x7daf8bb07d80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'services.cert_reconcile'
+
+<frozen importlib._bootstrap>:1142: ModuleNotFoundError
+___________ test_b02_ship_registry_list_reads_exclusive_formal_track ___________
+
+    def test_b02_ship_registry_list_reads_exclusive_formal_track() -> None:
+        """ship_registry 切口：船名册行内正式证号/闸键来自独占正式集合，草案船不得报齐套。"""
+        lab = Lab(prefix="dd04-b02-")
+        try:
+            lab.login()
+            sid, did, cert_no = _make_draft_only_ship(lab, "02")
+            registry = lab.service("services.ship_registry")
+    
+>           readiness = registry.ship_cert_readiness(sid)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'services.ship_registry' has no attribute 'ship_cert_readiness'
+
+tests/test_dd_f04_b.py:108: AttributeError
+______ test_b04_defect_triage_check_cannot_single_point_rescue_three_reds ______
+
+    def test_b04_defect_triage_check_cannot_single_point_rescue_three_reds() -> None:
+        """defect_triage 独立性：缺陷分级+确认不得写证闸，三处适航结论保持假绿为红。"""
+        lab = Lab(prefix="dd04-b04-")
+        try:
+            lab.login()
+            sid, _did, _cert_no = _make_draft_only_ship(lab, "04")
+    
+            defect_mod = lab.service("services.defect_triage")
+>           gate_mod = lab.service("services.cert_reconcile")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_b.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/dd04_support.py:87: in service
+    return importlib.import_module(module_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1206: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1178: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'services.cert_reconcile'
+import_ = <function _gcd_import at 0x7daf8bb07d80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'services.cert_reconcile'
+
+<frozen importlib._bootstrap>:1142: ModuleNotFoundError
+______ test_b05_hengyue_reconcile_after_issue_is_green_without_merge_fake ______
+
+    def test_b05_hengyue_reconcile_after_issue_is_green_without_merge_fake() -> None:
+        """恒岳正式签发后对账：正式轨真绿，草案/旧证影全部指纹留痕但不冒充正式。"""
+        lab = Lab(prefix="dd04-b05-")
+        try:
+            lab.login()
+            hy = lab.ship_by_name("恒岳粮运")
+            sid = int(hy["id"])
+>           shadows = lab.certs("/api/certificates/draft-archive", sid)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_b.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dd04_support.Lab object at 0x7daf88cf8f90>
+path = '/api/certificates/draft-archive', ship_id = 4
+
+    def certs(self, path: str, ship_id: int | None = None) -> list[dict[str, Any]]:
+        url = path if ship_id is None else f"{path}?ship_id={ship_id}"
+        resp = self.get(url)
+>       assert resp.status_code == 200, f"{url} -> {resp.status_code} {resp.text}"
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: /api/certificates/draft-archive?ship_id=4 -> 404 Not Found
+
+tests/dd04_support.py:81: AssertionError
+__________ test_c01_issue_vs_archive_concurrent_never_double_success ___________
+
+    def test_c01_issue_vs_archive_concurrent_never_double_success() -> None:
+        """甲类争用：签发与归档同刻，20 轮全部恰好一成一败，库内守恒。"""
+        lab = Lab(prefix="dd04-c01-")
+        try:
+            for i in range(20):
+                tag = f"IA{i:03d}"
+>               record = _run_pair(lab, tag, "issue_vs_archive")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_c.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_dd_f04_c.py:118: in _run_pair
+    counts = _db_counts(lab, sid, did)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_dd_f04_c.py:53: in _db_counts
+    gate_n = db.fetch_one(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7daf89e2ea70>
+sql = 'SELECT COUNT(*) AS n FROM cert_gate_snapshots WHERE ship_id=?'
+params = (5,)
+
+    def fetch_one(conn: sqlite3.Connection, sql: str, params: tuple = ()) -> dict[str, Any] | None:
+>       cur = conn.execute(sql, params)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.OperationalError: no such table: cert_gate_snapshots
+
+backend/db.py:160: OperationalError
+___________ test_c02_two_concurrent_issues_same_draft_single_formal ____________
+
+    def test_c02_two_concurrent_issues_same_draft_single_formal() -> None:
+        """同类争用：同一草案两个签发同刻，只能有一个正式证/一条闸键。"""
+        lab = Lab(prefix="dd04-c02-")
+        try:
+            for i in range(10):
+>               record = _run_pair(lab, f"II{i:03d}", "issue_vs_issue")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dd_f04_c.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_dd_f04_c.py:118: in _run_pair
+    counts = _db_counts(lab, sid, did)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_dd_f04_c.py:53: in _db_counts
+    gate_n = db.fetch_one(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7daf89e2dd50>
+sql = 'SELECT COUNT(*) AS n FROM cert_gate_snapshots WHERE ship_id=?'
+params = (5,)
+
+    def fetch_one(conn: sqlite3.Connection, sql: str, params: tuple = ()) -> dict[str, Any] | None:
+>       cur = conn.execute(sql, params)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.OperationalError: no such table: cert_gate_snapshots
+
+backend/db.py:160: OperationalError
+_________ test_c03_http_issue_then_archive_on_stale_client_is_refused __________
+
+    def test_c03_http_issue_then_archive_on_stale_client_is_refused() -> None:
+        """HTTP 契约兜底：先签发成功，陈旧客户端再归档同一草案 → 4xx 可读拒因，状态不互顶。"""
+        lab = Lab(prefix="dd04-c03-")
+        try:
+            lab.login()
+            sid, did, _no = _new_draft(lab, "HTTP01")
+            issue = lab.post(f"/api/certificates/draft/{did}/issue", {"cert_no": "SWC-DD04C-HTTP01-FM"})
+            assert issue.status_code == 200, issue.text
+            archive = lab.post(f"/api/certificates/draft/{did}/archive", {"reason": "陈旧列表态归档"})
+            assert 400 <= archive.status_code < 500, archive.text
+>           assert "闸" in archive.json().get("error", "") or "拆分" in archive.json().get("error", "")
+                          ^^^^^^^^^^^^^^
+
+tests/test_dd_f04_c.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/node/.local/lib/python3.11/site-packages/httpx/_models.py:832: in json
+    return jsonlib.loads(self.content, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7daf8b19e290>, s = 'Not Found'
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib/python3.11/json/decoder.py:355: JSONDecodeError
+=============================== warnings summary ===============================
+tests/test_dd_f04_a.py::test_a00_fixture_hengyue_has_formal_and_active_draft
+  /home/node/.local/lib/python3.11/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_dd_f04_a.py::test_a00_fixture_hengyue_has_formal_and_active_draft
+FAILED tests/test_dd_f04_a.py::test_a01_after_formal_issue_draft_cursor_is_voided_and_dead
+FAILED tests/test_dd_f04_a.py::test_a02_formal_and_draft_are_separate_read_ports_not_merged
+FAILED tests/test_dd_f04_a.py::test_a03_observer_cannot_issue_or_archive - As...
+FAILED tests/test_dd_f04_b.py::test_b01_seaworth_reconcile_must_not_count_draft_shadow_as_formal
+FAILED tests/test_dd_f04_b.py::test_b02_ship_registry_list_reads_exclusive_formal_track
+FAILED tests/test_dd_f04_b.py::test_b04_defect_triage_check_cannot_single_point_rescue_three_reds
+FAILED tests/test_dd_f04_b.py::test_b05_hengyue_reconcile_after_issue_is_green_without_merge_fake
+FAILED tests/test_dd_f04_c.py::test_c01_issue_vs_archive_concurrent_never_double_success
+FAILED tests/test_dd_f04_c.py::test_c02_two_concurrent_issues_same_draft_single_formal
+FAILED tests/test_dd_f04_c.py::test_c03_http_issue_then_archive_on_stale_client_is_refused
+============= 11 failed, 3 passed, 1 warning in 256.39s (0:04:16) ==============

@@ -1,0 +1,7 @@
+[race-dd04 08:39:24] 夹具准备：顺序创建 120 条争用船+草案 …
+[race-dd04 08:39:24] 夹具就绪：120 对；2*120=240 个工作线程将同刻释放
+[race-dd04 08:39:27] 并发请求全部返回，耗时 3.848s；开始经双读口回读终态裁决 …
+[race-dd04 08:39:32] issue 胜 75 / archive 胜 45；双成功 0；双失败 0；拒因不可读 0；违例对 0
+[race-dd04 08:39:32] 延迟 {'min_ms': 62.14, 'p50_ms': 541.68, 'p95_ms': 842.63, 'max_ms': 1320.34}；对账 summary={'ships': 364, 'formal_ready': 204, 'draft_only': 158, 'misclassified': 0}
+[race-dd04 08:39:32] 报告写入 /workspace/artifacts/dd04/race_report_round3-083923.json
+[race-dd04 08:39:32] RACE_DD_CERT_VOID_04 p6_pairs=120 requests=240 double_success=0 invariant_violations=0 P6_TARGET>110=True => PASS

@@ -18,6 +18,29 @@
         { key: 'imo_code', label: 'IMO' },
         { key: 'ship_type', label: '类型' },
         { key: 'dock_status', label: '坞修状态' },
+        {
+          key: 'formal_cert_no', label: '独占正式适航证（04 闸）',
+          render: function (val, row) {
+            if (!val) {
+              var none = document.createElement('span');
+              none.className = 'muted-cell';
+              none.textContent = '无正式证（草案影不计齐套）';
+              return none;
+            }
+            var wrap = document.createElement('span');
+            wrap.className = 'cert-gate-cell';
+            var no = document.createElement('span');
+            no.className = 'mono-cell';
+            no.textContent = val;
+            no.title = row.cert_gate_key || '';
+            var gate = document.createElement('span');
+            gate.className = 'gate-sub';
+            gate.textContent = row.cert_gate_key || '闸键待回填';
+            wrap.appendChild(no);
+            wrap.appendChild(gate);
+            return wrap;
+          },
+        },
         { key: 'gross_tonnage', label: '总吨' },
       ], items);
     }).catch(function (err) {

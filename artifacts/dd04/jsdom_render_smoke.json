@@ -1,0 +1,88 @@
+{
+  "bone": "drydock-04-正式签发作废草案闸",
+  "base": "http://127.0.0.1:12923",
+  "ran_at": "2026-12-02T00:46:18.737Z",
+  "checks": [
+    {
+      "id": "login-cookie",
+      "name": "dispatcher 登录取得会话 cookie",
+      "ok": true,
+      "detail": {
+        "status": 303,
+        "cookie": "session=eyJkcnlkb2NrX3VzZXIiOiAiZGlzcGF0Y2hlciIsICJkcnlkb2Nr"
+      }
+    },
+    {
+      "id": "rail",
+      "name": "左侧导航渲染 8 个条目且适航页高亮",
+      "ok": true,
+      "detail": {
+        "links": 8
+      }
+    },
+    {
+      "id": "banner-role",
+      "name": "会话横幅显示 dispatcher（调度写库）",
+      "ok": true,
+      "detail": "当前：dispatcher（调度写库）审计：dispatcher"
+    },
+    {
+      "id": "gate-strip",
+      "name": "闸态条含骨签与 misclassified=0 文案",
+      "ok": true,
+      "detail": "骨签 drydock-04-正式签发作废草案闸　闸态：正式齐套 1 船 · 纯草案影 2 船 · 影子误标 0（对账须为 0）读口分轨：正式列表 GET /api/certificates/formal（cert_gate_snapshots 当前闸键）｜草案影投影 GET /api/certificates/draft-archive（独立口，不共用合并口）"
+    },
+    {
+      "id": "formal-rows",
+      "name": "正式独占表至少 1 行且含恒岳新 FM 与闸键",
+      "ok": true,
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "id": "card-hy",
+      "name": "恒岳正式证卡片自动露出：证号/闸键/指纹/IMO",
+      "ok": true,
+      "detail": "正式证卡片 · SWC-2026-044-FM正式船名恒岳粮运IMO9022881证种适航签发时间2026-12-02 00:38:41签发人dispatcher闸键（坞检快照表）drydock-04-GATE-S0004-C000004正式集合指纹123697f16427d90d转正来源草案 id3备注由草案签发（drydock-04 闸）本卡片数据来自正式独占读口；同船草案与被替代旧证仅在草案影轨留痕，不进入本列表。"
+    },
+    {
+      "id": "shadow-d-row-dead",
+      "name": "恒岳替代草案 D 行两个按钮均 disabled 且有锁态/拒因",
+      "ok": true,
+      "detail": "SWC-2026-044-DR恒岳粮运作废SWC-2026-044-FM只读（已拆分）草案游标已当场拆分：已转正为正式证（drydock-04 闸）；当前独占正式证 SWC-2026-044-FM（闸键 drydock-04-GATE-S0004-C000004），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）正式签发归档🔒 已作废拆分"
+    },
+    {
+      "id": "shadow-old-fm-dead",
+      "name": "旧正式 FM 影行终态禁用",
+      "ok": true,
+      "detail": "SWC-2025-901-FM恒岳粮运作废SWC-2026-044-FM只读（已拆分）草案游标已当场拆分：被新正式证 SWC-2026-044-FM 替代（drydock-04 闸）；当前独占正式证 SWC-2026-044-FM（闸键 drydock-04-GATE-S0004-C000004），投影只读，按钮不可再点（drydock-04-正式签发作废草案闸）正式签发归档🔒 已作废拆分"
+    },
+    {
+      "id": "shadow-active-draft-controls",
+      "name": "活动草案 SWC-2026-033-DR 行内默认正式号 -FM 且签发/归档按钮可用",
+      "ok": true,
+      "detail": {
+        "inputValue": "SWC-2026-033-FM",
+        "issueDisabled": false,
+        "archiveDisabled": false
+      }
+    },
+    {
+      "id": "card-detail-click",
+      "name": "点击卡片详情按钮正常切换/重渲染证卡",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "no-page-errors",
+      "name": "两份脚本在 jsdom 执行与渲染期间无 window error",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "ok": true,
+  "checks_passed": 11,
+  "checks_total": 11
+}

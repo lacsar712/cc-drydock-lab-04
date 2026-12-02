@@ -1,0 +1,165 @@
+{
+  "bone": "drydock-04-正式签发作废草案闸",
+  "form": "formal-exclusive",
+  "mode": "formal-exclusive-track-a",
+  "generated_at": "2026-12-02 00:38:45",
+  "scope_ship_id": null,
+  "ships": [
+    {
+      "ship_id": 1,
+      "ship_name": "海岚号",
+      "imo_code": "9870123",
+      "gate_key": null,
+      "gate_rev": 0,
+      "formal_cert_id": null,
+      "formal_cert_no": null,
+      "formal_status": null,
+      "fingerprint": null,
+      "fingerprint_now": null,
+      "fingerprint_match": false,
+      "formal_ready": false,
+      "draft_only": false,
+      "shadow_count": 0,
+      "shadow_fingerprint": "",
+      "flags": [],
+      "shadows": []
+    },
+    {
+      "ship_id": 2,
+      "ship_name": "远航十八",
+      "imo_code": "9456677",
+      "gate_key": null,
+      "gate_rev": 0,
+      "formal_cert_id": null,
+      "formal_cert_no": null,
+      "formal_status": null,
+      "fingerprint": null,
+      "fingerprint_now": null,
+      "fingerprint_match": false,
+      "formal_ready": false,
+      "draft_only": false,
+      "shadow_count": 0,
+      "shadow_fingerprint": "",
+      "flags": [],
+      "shadows": []
+    },
+    {
+      "ship_id": 3,
+      "ship_name": "浙甬运7",
+      "imo_code": "9311444",
+      "gate_key": null,
+      "gate_rev": 0,
+      "formal_cert_id": null,
+      "formal_cert_no": null,
+      "formal_status": null,
+      "fingerprint": null,
+      "fingerprint_now": null,
+      "fingerprint_match": false,
+      "formal_ready": false,
+      "draft_only": true,
+      "shadow_count": 1,
+      "shadow_fingerprint": "5e134e1eb1ed5ff0",
+      "flags": [
+        "DRAFT_SHADOW_ONLY"
+      ],
+      "shadows": [
+        {
+          "id": 1,
+          "cert_no": "SWC-2026-033-DR",
+          "status": "草案",
+          "cert_kind": "适航",
+          "void_reason": null,
+          "superseded_by": null,
+          "track": "draft-shadow",
+          "counts_as_formal": false,
+          "actionable": true
+        }
+      ]
+    },
+    {
+      "ship_id": 4,
+      "ship_name": "恒岳粮运",
+      "imo_code": "9022881",
+      "gate_key": "drydock-04-GATE-S0004-C000004",
+      "gate_rev": 1,
+      "formal_cert_id": 4,
+      "formal_cert_no": "SWC-2026-044-FM",
+      "formal_status": "正式",
+      "fingerprint": "123697f16427d90d",
+      "fingerprint_now": "123697f16427d90d",
+      "fingerprint_match": true,
+      "formal_ready": true,
+      "draft_only": false,
+      "shadow_count": 2,
+      "shadow_fingerprint": "9760681bf4365de1",
+      "flags": [],
+      "shadows": [
+        {
+          "id": 2,
+          "cert_no": "SWC-2025-901-FM",
+          "status": "作废",
+          "cert_kind": "适航",
+          "void_reason": "被新正式证 SWC-2026-044-FM 替代（drydock-04 闸）",
+          "superseded_by": 4,
+          "track": "draft-shadow",
+          "counts_as_formal": false,
+          "actionable": false
+        },
+        {
+          "id": 3,
+          "cert_no": "SWC-2026-044-DR",
+          "status": "作废",
+          "cert_kind": "适航",
+          "void_reason": "已转正为正式证（drydock-04 闸）",
+          "superseded_by": null,
+          "track": "draft-shadow",
+          "counts_as_formal": false,
+          "actionable": false
+        }
+      ]
+    },
+    {
+      "ship_id": 5,
+      "ship_name": "巡检缺陷船-083841",
+      "imo_code": "PD083841",
+      "gate_key": null,
+      "gate_rev": 0,
+      "formal_cert_id": null,
+      "formal_cert_no": null,
+      "formal_status": null,
+      "fingerprint": null,
+      "fingerprint_now": null,
+      "fingerprint_match": false,
+      "formal_ready": false,
+      "draft_only": true,
+      "shadow_count": 1,
+      "shadow_fingerprint": "915d77ced2f66eec",
+      "flags": [
+        "DRAFT_SHADOW_ONLY"
+      ],
+      "shadows": [
+        {
+          "id": 5,
+          "cert_no": "SWC-DD04-PATROL-083841-DR",
+          "status": "草案",
+          "cert_kind": "适航",
+          "void_reason": null,
+          "superseded_by": null,
+          "track": "draft-shadow",
+          "counts_as_formal": false,
+          "actionable": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "ships": 5,
+    "formal_ready": 1,
+    "draft_only": 2,
+    "misclassified": 0
+  },
+  "artifact": "同事务双写联查影子对账-04",
+  "generated_by": "scripts/shadow_reconcile_dd04.py",
+  "script_run_at": "2026-12-02 08:38:45",
+  "data_dir": "/dev/shm/dd04-patrol-data"
+}

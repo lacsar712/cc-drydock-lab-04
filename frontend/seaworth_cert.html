@@ -10,26 +10,50 @@
   <aside id="rail-nav" class="rail steel-blue"></aside>
   <div class="main-col">
     <header class="top-bar">
-      <h1>适航放行证</h1>
-      <p class="page-desc">草案与正式证作废规则</p>
+      <h1>适航放行证 <span class="bone-tag">骨签 drydock-04-正式签发作废草案闸</span></h1>
+      <p class="page-desc">正式证与草案影分轨：正式列表独占闸键集合，草案归档投影只读，两读口不合并</p>
       <p id="session-banner" class="session-banner">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash-bar hidden"></div>
-    <section class="panel">
-      <h2>当前数据</h2>
-      <div id="data-table" class="table-host"></div>
+
+    <section class="panel gate-strip-panel">
+      <div id="gate-strip" class="gate-strip">闸态加载中…</div>
+      <p class="cut-note">
+        工程形态（封板选定 Side A，两侧不得并开）：正式签发闸键进
+        <code>cert_gate_snapshots</code> 坞检快照表并拒回刷，列表改读
+        <code>/api/certificates/formal</code> 独占正式证集合；草案残留影走
+        <code>/api/certificates/draft-archive</code> 独立只读投影口，
+        作废联写当场拆开草案游标，拒因可读。
+      </p>
     </section>
+
     <section class="panel">
-      <h2>业务操作</h2>
+      <h2>正式证集合 · 独占列表 <span class="track-badge track-formal">formal-exclusive</span></h2>
+      <div id="formal-table" class="table-host"></div>
+      <div id="cert-card-detail" class="cert-card-host" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>草案影 · 归档只读投影 <span class="track-badge track-shadow">draft-archive-readonly</span></h2>
+      <p class="cut-note">
+        正式签发后，对应草案行的「正式签发 / 归档」按钮当场禁用，悬停与行内均给出可读拒因；
+        后端闸口对陈旧重复点击同样拒绝（409/400），不会双成功。
+      </p>
+      <div id="draft-table" class="table-host"></div>
+    </section>
+
+    <section class="panel">
+      <h2>业务操作 · 新建草案游标</h2>
       <form id="action-form" class="action-form" data-write-only>
         <div id="form-fields"></div>
-        <button type="submit" data-write-only>提交</button>
+        <button type="submit" data-write-only>写入草案</button>
       </form>
     </section>
+
     <section class="panel panel-secondary">
       <h2>链路说明</h2>
       <p class="chain-note">主链：船名册 → 进坞申请 → 船体测厚 → 缺陷分级 → 修复工单 → 适航放行证 → 扣留匣 → 出坞贯验</p>
-      <p class="chain-note">本页路径：<code>/seaworth-cert</code></p>
+      <p class="chain-note">本页路径：<code>/seaworth-cert</code>　|　04 切口巡检顺序：适航放行证 → 船名册 → 出坞贯验 → 缺陷分级 → 扣留匣</p>
     </section>
   </div>
   <script src="/static/js/common.js"></script>

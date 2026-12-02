@@ -1,0 +1,71 @@
+SHADOW_RECONCILE_DD04
+{
+  "bone": "drydock-04-正式签发作废草案闸",
+  "form": "formal-exclusive",
+  "mode": "formal-exclusive-track-a",
+  "data_dir": "/dev/shm/dd04-patrol-data",
+  "summary": {
+    "ships": 5,
+    "formal_ready": 1,
+    "draft_only": 2,
+    "misclassified": 0
+  },
+  "ship_scope": [
+    {
+      "ship_id": 1,
+      "ship_name": "海岚号",
+      "gate_key": null,
+      "formal_cert_no": null,
+      "formal_ready": false,
+      "draft_only": false,
+      "shadow_count": 0,
+      "flags": []
+    },
+    {
+      "ship_id": 2,
+      "ship_name": "远航十八",
+      "gate_key": null,
+      "formal_cert_no": null,
+      "formal_ready": false,
+      "draft_only": false,
+      "shadow_count": 0,
+      "flags": []
+    },
+    {
+      "ship_id": 3,
+      "ship_name": "浙甬运7",
+      "gate_key": null,
+      "formal_cert_no": null,
+      "formal_ready": false,
+      "draft_only": true,
+      "shadow_count": 1,
+      "flags": [
+        "DRAFT_SHADOW_ONLY"
+      ]
+    },
+    {
+      "ship_id": 4,
+      "ship_name": "恒岳粮运",
+      "gate_key": "drydock-04-GATE-S0004-C000004",
+      "formal_cert_no": "SWC-2026-044-FM",
+      "formal_ready": true,
+      "draft_only": false,
+      "shadow_count": 2,
+      "flags": []
+    },
+    {
+      "ship_id": 5,
+      "ship_name": "巡检缺陷船-083841",
+      "gate_key": null,
+      "formal_cert_no": null,
+      "formal_ready": false,
+      "draft_only": true,
+      "shadow_count": 1,
+      "flags": [
+        "DRAFT_SHADOW_ONLY"
+      ]
+    }
+  ]
+}
+SHADOW_RECONCILE_DD04 wrote /workspace/artifacts/dd04/shadow_reconcile.json
+SHADOW_RECONCILE_DD04 PASS: 草案影从未被误标正式齐套

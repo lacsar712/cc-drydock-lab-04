@@ -1,0 +1,104 @@
+{
+  "bone": "drydock-04-正式签发作废草案闸",
+  "artifact": "race_dd_cert_void_04 三轮复跑汇总（P6=120/轮，目标>110）",
+  "rounds": [
+    {
+      "report_file": "race_report_round1-083907.json",
+      "run_id": "round1-083907",
+      "started_at": "2026-12-02 08:39:07",
+      "elapsed_s": 3.115,
+      "p6_pairs": 120,
+      "requests": 240,
+      "totals": {
+        "issue_wins": 61,
+        "archive_wins": 59,
+        "double_success": 0,
+        "double_failure": 0,
+        "unreadable_refusal": 0,
+        "invariant_violations": 0
+      },
+      "latency_ms": {
+        "min_ms": 82.09,
+        "p50_ms": 451.88,
+        "p95_ms": 769.48,
+        "max_ms": 989.5
+      },
+      "reconcile_summary": {
+        "ships": 124,
+        "formal_ready": 62,
+        "draft_only": 60,
+        "misclassified": 0
+      },
+      "p6_pass": true
+    },
+    {
+      "report_file": "race_report_round2-083919.json",
+      "run_id": "round2-083919",
+      "started_at": "2026-12-02 08:39:19",
+      "elapsed_s": 3.6,
+      "p6_pairs": 120,
+      "requests": 240,
+      "totals": {
+        "issue_wins": 67,
+        "archive_wins": 53,
+        "double_success": 0,
+        "double_failure": 0,
+        "unreadable_refusal": 0,
+        "invariant_violations": 0
+      },
+      "latency_ms": {
+        "min_ms": 288.87,
+        "p50_ms": 1123.27,
+        "p95_ms": 1399.29,
+        "max_ms": 1507.72
+      },
+      "reconcile_summary": {
+        "ships": 244,
+        "formal_ready": 129,
+        "draft_only": 113,
+        "misclassified": 0
+      },
+      "p6_pass": true
+    },
+    {
+      "report_file": "race_report_round3-083923.json",
+      "run_id": "round3-083923",
+      "started_at": "2026-12-02 08:39:24",
+      "elapsed_s": 3.848,
+      "p6_pairs": 120,
+      "requests": 240,
+      "totals": {
+        "issue_wins": 75,
+        "archive_wins": 45,
+        "double_success": 0,
+        "double_failure": 0,
+        "unreadable_refusal": 0,
+        "invariant_violations": 0
+      },
+      "latency_ms": {
+        "min_ms": 62.14,
+        "p50_ms": 541.68,
+        "p95_ms": 842.63,
+        "max_ms": 1320.34
+      },
+      "reconcile_summary": {
+        "ships": 364,
+        "formal_ready": 204,
+        "draft_only": 158,
+        "misclassified": 0
+      },
+      "p6_pass": true
+    }
+  ],
+  "grand_totals": {
+    "pairs": 360,
+    "requests": 720,
+    "issue_wins": 203,
+    "archive_wins": 157,
+    "double_success": 0,
+    "double_failure": 0,
+    "unreadable_refusal": 0,
+    "invariant_violations": 0,
+    "all_rounds_pass": true
+  }
+}
